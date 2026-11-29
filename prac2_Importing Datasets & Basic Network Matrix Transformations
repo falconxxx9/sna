@@ -1,0 +1,24 @@
+# Install if not already installed
+install.packages("igraph")
+# Load library
+library(igraph)
+
+# Check current working directory and set your SNA folder path
+getwd()
+setwd("C:/Users/kc-cs-pc101/Documents/SNA")  # Update path to match your machine/folder
+# Import node and edge CSV files
+nodes <- read.csv("Dataset1-Media-Example-NODES.csv", header = TRUE, as.is = TRUE)
+links <- read.csv("Dataset1-Media-Example-EDGES.csv", header = TRUE, as.is = TRUE)
+# Inspect imported data
+head(nodes)
+head(links)
+
+# Create directed igraph network object
+net <- graph_from_data_frame(d = links, vertices = nodes, directed = TRUE)
+# Plot network
+plot(net, main = "Media Example Network")
+# Matrix representations / transformations
+as.matrix(net)
+as_adjacency_matrix(net)
+as_adjacency_matrix(net, sparse = FALSE)  # Dense 0/1 matrix view
+t(as.matrix(as_adjacency_matrix(net, sparse = FALSE)))  # Transpose transformation
