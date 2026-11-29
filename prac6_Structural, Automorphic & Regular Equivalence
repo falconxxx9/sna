@@ -26,6 +26,3 @@ eq <- equiv.clust(net)
 b <- blockmodel(net, eq, k = 3)
 # 4. Plot the blockmodel
 plot(b)
-```[cite: 1]
-
-Ready for **Practical 7**?
