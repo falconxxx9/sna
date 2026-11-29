@@ -1,0 +1,54 @@
+# Install required packages (run once if not already installed)
+install.packages(c("igraph", "e1071", "sna"))
+
+# Load library
+library(igraph)
+# PART A: UNDIRECTED GRAPH
+# ==========================================
+g <- graph_from_literal(1-2, 1-3, 2-3, 2-4, 3-5, 4-5, 4-6, 4-7, 5-6, 6-7)
+plot(g, main = "Undirected Graph")
+# (i) Number of edges
+E(g)
+ecount(g)
+# (ii) Number of nodes
+V(g)
+vcount(g)
+# (iii) Degree of each node
+degree(g)
+degree(g, mode = "in")
+degree(g, mode = "out")
+# (iv) Node(s) with the lowest degree
+V(g)$name[degree(g) == min(degree(g))]
+# (v) Adjacency list
+neighbors(g, 1)
+neighbors(g, 3)
+neighbors(g, 5)
+as_adj_list(g)
+# (vi) Matrix of the graph
+as_adjacency_matrix(g)
+# ==========================================
+
+
+# PART B: DIRECTED GRAPH
+# ==========================================
+i <- graph_from_literal(A-+B, A-+C, B++C, C-+D, D-+A)
+plot(i, main = "Directed Graph")
+# (i) Number of edges
+E(i)
+ecount(i)
+# (ii) Number of nodes
+V(i)
+vcount(i)
+# (iii) Degree of each node
+degree(i)
+degree(i, mode = "in")
+degree(i, mode = "out")
+# (iv) Node(s) with the lowest degree
+V(i)$name[degree(i) == min(degree(i))]
+# (v) Adjacency list
+neighbors(i, "A")
+neighbors(i, "B")
+neighbors(i, "C")
+as_adj_list(i)
+# (vi) Matrix of the graph
+as_adjacency_matrix(i)
